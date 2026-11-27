@@ -1,0 +1,17 @@
+LC Harness
+==========
+
+This portable package includes an unmodified Node.js runtime executable.
+
+Node.js
+-------
+Copyright Node.js contributors. All rights reserved.
+
+Node.js is licensed under the MIT License. Its official distribution also
+contains third-party components under their respective licenses.
+
+Version included: 24.22.3
+Project: https://nodejs.org/
+License and third-party notices:
+https://github.com/nodejs/node/blob/main/LICENSE
+https://github.com/nodejs/node/blob/main/LICENSE

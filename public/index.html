@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#10110f" />
+    <title>LC Harness</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <svg class="svg-sprite" aria-hidden="true">
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21h-4v-.1A1.7 1.7 0 0 0 8.6 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1.1-.4H3v-4h.1A1.7 1.7 0 0 0 4.6 8.6a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .4-1.1V3h4v.1A1.7 1.7 0 0 0 15.4 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.4 9c.13.38.35.72.64 1 .3.28.68.42 1.1.4H21v4h-.1A1.7 1.7 0 0 0 19.4 15Z"/></symbol>
+      <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 15.6A8.5 8.5 0 0 1 8.4 3.5a8.5 8.5 0 1 0 12.1 12.1Z"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-paperclip" viewBox="0 0 24 24"><path d="m20.5 11.5-8.9 8.9a5 5 0 0 1-7.1-7.1l8.9-8.9a3.5 3.5 0 0 1 5 5l-9 9a2 2 0 1 1-2.8-2.8l8.2-8.2"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v5h5"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="m15 4 5 5-3 1-4 4 .5 4.5L11 21l-3-3-4 3 3-4-3-3 2.5-2.5L11 12l4-4z"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 14h8l1-14M10 11v6M14 11v6"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 20 4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10zM14 7l3 3"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6z"/><path d="m9 12 2 2 4-5"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z"/></symbol>
+      <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9.5 4A3.5 3.5 0 0 0 6 7.5v.7A4 4 0 0 0 5 15a4 4 0 0 0 4 4h.5V4ZM14.5 4A3.5 3.5 0 0 1 18 7.5v.7a4 4 0 0 1 1 6.8 4 4 0 0 1-4 4h-.5V4Z"/><path d="M9.5 9H8M14.5 9H16M9.5 14H8M14.5 14H16"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-command" viewBox="0 0 24 24"><path d="M9 6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3Z"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="m12 3 10 18H2zM12 9v5M12 18h.01"/></symbol>
+    </svg>
+
+    <div class="app-shell" id="app">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand-row">
+          <a class="brand" href="#" id="brand-home" aria-label="LC Harness 首页">
+            <span class="brand-mark"><span>LC</span></span>
+            <span class="brand-copy">
+              <strong>LC Harness</strong>
+              <small>本地智能体</small>
+            </span>
+          </a>
+          <button class="icon-button" id="collapse-sidebar" title="关闭侧边栏" aria-label="关闭侧边栏">
+            <svg><use href="#i-menu"/></svg>
+          </button>
+        </div>
+
+        <button class="new-thread" id="new-thread">
+          <span class="new-thread-icon"><svg><use href="#i-plus"/></svg></span>
+          <span>新对话</span>
+          <kbd>⌘ N</kbd>
+        </button>
+
+        <label class="sidebar-search">
+          <svg><use href="#i-search"/></svg>
+          <input id="thread-search" type="search" placeholder="搜索对话" autocomplete="off" />
+          <kbd>⌘ K</kbd>
+        </label>
+
+        <div class="history-toolbar">
+          <span>对话历史</span>
+          <button id="clear-all-history" title="删除全部历史对话">
+            <svg><use href="#i-trash"/></svg>
+            清空
+          </button>
+        </div>
+
+        <nav class="threads-nav" id="threads-nav" aria-label="对话历史">
+          <div class="nav-loading">
+            <span class="skeleton-line"></span>
+            <span class="skeleton-line short"></span>
+            <span class="skeleton-line"></span>
+          </div>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="settings-row" id="open-settings">
+            <span class="settings-avatar">LC</span>
+            <span class="settings-copy">
+              <strong>本地工作区</strong>
+              <small id="sidebar-model">正在加载供应商…</small>
+            </span>
+            <svg><use href="#i-settings"/></svg>
+          </button>
+        </div>
+      </aside>
+
+      <main class="workspace" id="workspace">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="icon-button mobile-only" id="open-sidebar" title="打开侧边栏" aria-label="打开侧边栏">
+              <svg><use href="#i-menu"/></svg>
+            </button>
+            <div class="thread-heading">
+              <div class="thread-title-line">
+                <h1 id="thread-title">新对话</h1>
+                <button class="thread-menu-trigger" id="thread-menu-trigger" title="对话操作">
+                  <svg><use href="#i-more"/></svg>
+                </button>
+              </div>
+              <div class="thread-meta">
+                <span class="workspace-chip"><svg><use href="#i-folder"/></svg><span id="workspace-name">工作区</span></span>
+                <span class="meta-separator"></span>
+                <span class="local-status"><i></i> 本地</span>
+              </div>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <button class="model-trigger" id="model-trigger" aria-haspopup="listbox">
+              <span class="model-dot"></span>
+              <span id="model-label">选择模型</span>
+              <svg><use href="#i-chevron"/></svg>
+            </button>
+            <button class="icon-button" id="theme-toggle" title="切换主题" aria-label="切换主题">
+              <svg><use href="#i-moon"/></svg>
+            </button>
+            <button class="icon-button active" id="inspector-toggle" title="显示或隐藏运行面板" aria-label="显示或隐藏运行面板">
+              <svg><use href="#i-panel"/></svg>
+            </button>
+          </div>
+          <div class="popover thread-actions" id="thread-actions" hidden>
+            <button data-action="rename"><svg><use href="#i-edit"/></svg>重命名</button>
+            <button data-action="pin"><svg><use href="#i-pin"/></svg><span>置顶对话</span></button>
+            <a data-action="export" href="#"><svg><use href="#i-download"/></svg>导出 Markdown</a>
+            <button data-action="archive"><svg><use href="#i-folder"/></svg>归档</button>
+            <hr />
+            <button data-action="delete" class="danger"><svg><use href="#i-trash"/></svg>永久删除</button>
+          </div>
+          <div class="popover model-popover" id="model-popover" hidden>
+            <div class="popover-heading">模型供应商</div>
+            <div id="model-options" class="model-options"></div>
+            <button class="popover-footer-button" id="configure-providers">配置供应商…</button>
+          </div>
+        </header>
+
+        <div class="main-layout" id="main-layout">
+          <section class="chat-column">
+            <div class="chat-scroll" id="chat-scroll">
+              <section class="welcome" id="welcome">
+                <div class="welcome-orbit" aria-hidden="true">
+                  <span class="orbit-ring ring-one"></span>
+                  <span class="orbit-ring ring-two"></span>
+                  <span class="orbit-core">
+                    <span>LC</span>
+                    <i class="orbit-satellite"></i>
+                  </span>
+                </div>
+                <p class="eyebrow"><span></span>你的本地编程伙伴</p>
+                <h2>我们开始做什么？</h2>
+                <p class="welcome-subtitle">规划、编写、运行和迭代——让智能体直接在你的工作区里完成任务。</p>
+                <div class="suggestion-grid">
+                  <button class="suggestion-card" data-prompt="检查当前工作区，解释整体架构、主要入口，并告诉我最合适的开始位置。">
+                    <span class="suggestion-icon green"><svg><use href="#i-search"/></svg></span>
+                    <span><strong>理解这个项目</strong><small>梳理代码结构并定位入口</small></span>
+                    <span class="suggestion-arrow">↗</span>
+                  </button>
+                  <button class="suggestion-card" data-prompt="在当前项目中实现一个小而完整的功能。先检查代码，再实施并验证它确实可用。">
+                    <span class="suggestion-icon blue"><svg><use href="#i-spark"/></svg></span>
+                    <span><strong>开发一个功能</strong><small>把想法变成可运行代码</small></span>
+                    <span class="suggestion-arrow">↗</span>
+                  </button>
+                  <button class="suggestion-card" data-prompt="审查当前项目的缺陷、安全问题和可维护性风险。优先给出有证据的具体发现。">
+                    <span class="suggestion-icon amber"><svg><use href="#i-shield"/></svg></span>
+                    <span><strong>审查代码</strong><small>发现缺陷和风险假设</small></span>
+                    <span class="suggestion-arrow">↗</span>
+                  </button>
+                  <button class="suggestion-card" data-prompt="运行当前项目的测试，诊断失败原因，并在可行时完成修复和验证。">
+                    <span class="suggestion-icon rose"><svg><use href="#i-terminal"/></svg></span>
+                    <span><strong>修复测试</strong><small>诊断问题并验证修复</small></span>
+                    <span class="suggestion-arrow">↗</span>
+                  </button>
+                </div>
+                <div class="harness-hints">
+                  <span><kbd>/</kbd> 快捷命令</span>
+                  <span><svg><use href="#i-paperclip"/></svg> 添加附件</span>
+                  <span><svg><use href="#i-shield"/></svg> 工作区隔离</span>
+                </div>
+              </section>
+
+              <div class="thread" id="thread" hidden></div>
+              <div class="scroll-anchor" id="scroll-anchor"></div>
+            </div>
+
+            <div class="composer-zone">
+              <div class="composer-wrap">
+                <div class="attachment-tray" id="attachment-tray" hidden></div>
+                <div class="composer" id="composer">
+                  <textarea id="prompt" rows="1" placeholder="让 LC Harness 开始工作…" aria-label="给 LC Harness 发送消息"></textarea>
+                  <div class="slash-menu" id="slash-menu" hidden>
+                    <button data-command="/new"><span>/new</span><small>开始一个新对话</small></button>
+                    <button data-command="/clear"><span>/clear</span><small>清空当前上下文</small></button>
+                    <button data-command="/help"><span>/help</span><small>查看快捷键和工具帮助</small></button>
+                  </div>
+                  <div class="composer-toolbar">
+                    <div class="composer-tools">
+                      <button class="tool-button" id="attach-button" title="添加文本文件">
+                        <svg><use href="#i-paperclip"/></svg>
+                        <span>附件</span>
+                      </button>
+                      <input id="file-input" type="file" hidden multiple accept=".txt,.md,.json,.js,.mjs,.ts,.tsx,.jsx,.css,.html,.py,.go,.rs,.java,.c,.cpp,.h,.yaml,.yml,.toml,.xml,.csv,.sql,.sh,.ps1" />
+                      <button class="tool-button permission-trigger" id="permission-trigger" title="工具权限">
+                        <svg><use href="#i-shield"/></svg>
+                        <span id="permission-label">工作区读写</span>
+                        <svg class="mini-chevron"><use href="#i-chevron"/></svg>
+                      </button>
+                      <div class="popover permission-popover" id="permission-popover" hidden>
+                        <button data-permission="read-only"><span class="permission-icon"><svg><use href="#i-file"/></svg></span><span><strong>只读</strong><small>浏览文件，不可运行命令或修改</small></span><span class="radio"></span></button>
+                        <button data-permission="workspace-write"><span class="permission-icon"><svg><use href="#i-shield"/></svg></span><span><strong>工作区读写</strong><small>在当前项目中修改并运行命令</small></span><span class="radio"></span></button>
+                        <button data-permission="full-access"><span class="permission-icon warning"><svg><use href="#i-alert"/></svg></span><span><strong>完全访问</strong><small>允许访问工作区之外的路径</small></span><span class="radio"></span></button>
+                      </div>
+                    </div>
+                    <div class="composer-actions">
+                      <span class="context-meter" id="context-meter" title="近似上下文占用">0%</span>
+                      <button class="send-button" id="send-button" title="发送消息" aria-label="发送消息">
+                        <svg class="send-icon"><use href="#i-arrow-up"/></svg>
+                        <svg class="stop-icon"><use href="#i-stop"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <p class="composer-note">LC Harness 可能会出错，请检查工具活动和文件改动。</p>
+              </div>
+            </div>
+          </section>
+
+          <aside class="inspector" id="inspector">
+            <div class="inspector-header">
+              <div>
+                <span class="eyebrow small">运行上下文</span>
+                <h3>运行面板</h3>
+              </div>
+              <button class="icon-button" id="close-inspector" aria-label="关闭运行面板"><svg><use href="#i-x"/></svg></button>
+            </div>
+            <div class="inspector-tabs" role="tablist">
+              <button class="active" data-tab="plan">计划</button>
+              <button data-tab="activity">活动</button>
+              <button data-tab="context">上下文</button>
+            </div>
+            <div class="inspector-panes">
+              <section class="inspector-pane active" data-pane="plan">
+                <div id="plan-panel">
+                  <div class="empty-inspector">
+                    <span class="empty-icon"><svg><use href="#i-spark"/></svg></span>
+                    <strong>暂无执行计划</strong>
+                    <p>多步骤任务开始后，智能体会在这里公布执行计划。</p>
+                  </div>
+                </div>
+              </section>
+              <section class="inspector-pane" data-pane="activity">
+                <div id="activity-panel">
+                  <div class="empty-inspector">
+                    <span class="empty-icon"><svg><use href="#i-terminal"/></svg></span>
+                    <strong>暂无工具活动</strong>
+                    <p>文件读取、修改、搜索和命令会显示在这里。</p>
+                  </div>
+                </div>
+              </section>
+              <section class="inspector-pane" data-pane="context">
+                <div class="context-card">
+                  <div class="context-card-heading">
+                    <span class="context-symbol"><svg><use href="#i-brain"/></svg></span>
+                    <div><strong>上下文窗口</strong><small id="context-model">未选择模型</small></div>
+                  </div>
+                  <div class="large-progress"><span id="context-progress"></span></div>
+                  <div class="context-stats">
+                    <div><span>已用</span><strong id="context-used">0</strong></div>
+                    <div><span>上限</span><strong id="context-limit">—</strong></div>
+                  </div>
+                </div>
+                <div class="context-list">
+                  <div class="context-list-item"><span>权限</span><strong id="context-permission">工作区读写</strong></div>
+                  <div class="context-list-item"><span>供应商</span><strong id="context-provider">—</strong></div>
+                  <div class="context-list-item"><span>工具</span><strong>已启用 8 个</strong></div>
+                  <div class="context-list-item"><span>存储</span><strong>本地 JSON</strong></div>
+                </div>
+                <div class="workspace-card">
+                  <span class="workspace-card-icon"><svg><use href="#i-folder"/></svg></span>
+                  <div><small>工作区</small><strong id="inspector-workspace">—</strong></div>
+                </div>
+              </section>
+            </div>
+            <div class="inspector-footer">
+              <span class="pulse-dot"></span>
+              <span id="engine-status">引擎就绪</span>
+            </div>
+          </aside>
+        </div>
+      </main>
+
+      <div class="sidebar-scrim" id="sidebar-scrim"></div>
+    </div>
+
+    <div class="modal-backdrop" id="settings-modal" hidden>
+      <section class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <header class="settings-header">
+          <div>
+            <p class="eyebrow small">配置</p>
+            <h2 id="settings-title">LC Harness 设置</h2>
+          </div>
+          <button class="icon-button" id="close-settings" aria-label="关闭设置"><svg><use href="#i-x"/></svg></button>
+        </header>
+        <div class="settings-layout">
+          <nav class="settings-nav" aria-label="设置分区">
+            <button class="active" data-settings-tab="general"><svg><use href="#i-settings"/></svg>通用</button>
+            <button data-settings-tab="providers"><svg><use href="#i-brain"/></svg>模型供应商</button>
+            <button data-settings-tab="workspace"><svg><use href="#i-folder"/></svg>工作区</button>
+          </nav>
+          <div class="settings-content">
+            <section class="settings-pane active" data-settings-pane="general">
+              <div class="settings-section-heading">
+                <h3>智能体行为</h3>
+                <p>新建和现有对话使用的默认设置。</p>
+              </div>
+              <div class="form-row">
+                <label>默认权限</label>
+                <select id="setting-permission">
+                  <option value="read-only">只读</option>
+                  <option value="workspace-write">工作区读写</option>
+                  <option value="full-access">完全访问</option>
+                </select>
+              </div>
+              <div class="form-grid">
+                <div class="form-row">
+                  <label>上下文上限</label>
+                  <input id="setting-context" type="number" min="8000" max="2000000" step="1000" />
+                  <small>用于裁剪历史记录的近似 Token 预算。</small>
+                </div>
+                <div class="form-row">
+                  <label>最大工具轮数</label>
+                  <input id="setting-rounds" type="number" min="1" max="100" />
+                  <small>防止智能体陷入无限工具循环。</small>
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="form-row">
+                  <label>发送快捷键</label>
+                  <select id="setting-send-key">
+                    <option value="enter">Enter</option>
+                    <option value="ctrl-enter">Ctrl + Enter</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label>显示推理过程</label>
+                  <select id="setting-reasoning">
+                    <option value="true">模型提供时显示</option>
+                    <option value="false">始终隐藏</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <label>Ollama 思考模式</label>
+                <select id="setting-ollama-thinking">
+                  <option value="false">关闭 · 响应更快（推荐）</option>
+                  <option value="true">开启 · 输出更慢但推理更多</option>
+                </select>
+                <small>关闭后不再让 Qwen3 生成隐藏的推理段落，工具任务通常能明显提速。</small>
+              </div>
+              <div class="form-row">
+                <label>自定义指令</label>
+                <textarea id="setting-instructions" rows="5" placeholder="应用到所有对话的偏好与约束…"></textarea>
+                <small>工作区中的 <code>AGENTS.md</code> 与 <code>.lc-harness/instructions.md</code> 也会自动加载。</small>
+              </div>
+            </section>
+            <section class="settings-pane" data-settings-pane="providers">
+              <div class="settings-section-heading heading-with-action">
+                <div><h3>模型供应商</h3><p>支持 DeepSeek、Ollama 和任意 OpenAI 兼容接口。</p></div>
+                <button class="secondary-button" id="add-provider"><svg><use href="#i-plus"/></svg>添加供应商</button>
+              </div>
+              <div class="provider-layout">
+                <div class="provider-list" id="provider-list"></div>
+                <div class="provider-editor" id="provider-editor"></div>
+              </div>
+            </section>
+            <section class="settings-pane" data-settings-pane="workspace">
+              <div class="settings-section-heading">
+                <h3>工作区与存储</h3>
+                <p>LC Harness 优先在本地运行，并保持可迁移性。</p>
+              </div>
+              <div class="info-block">
+                <span class="info-icon"><svg><use href="#i-folder"/></svg></span>
+                <div><small>当前工作区</small><strong id="settings-workspace-path">—</strong></div>
+              </div>
+              <div class="info-block">
+                <span class="info-icon"><svg><use href="#i-file"/></svg></span>
+                <div><small>会话存储</small><strong id="settings-data-path">—</strong></div>
+              </div>
+              <div class="workspace-guide">
+                <h4>项目指令</h4>
+                <p>在工作区中添加 <code>AGENTS.md</code>。每次模型请求都会自动带上其中的内容和当前权限模式。</p>
+                <pre><code># 项目指令
+
+- 使用 `npm test` 运行测试
+- 保持公开 API 向后兼容
+- 优先做小而聚焦的修改</code></pre>
+              </div>
+              <div class="workspace-guide">
+                <h4>便携启动</h4>
+                <p>复制 LC Harness 文件夹后运行：</p>
+                <pre><code>node bin/lc-harness.mjs --workspace /path/to/project --open</code></pre>
+                <p>供应商密钥和对话数据默认保存在工作区的 <code>.lc-harness</code> 目录中。</p>
+              </div>
+            </section>
+          </div>
+        </div>
+        <footer class="settings-footer">
+          <span id="settings-status"></span>
+          <div>
+            <button class="secondary-button" id="settings-cancel">取消</button>
+            <button class="primary-button" id="settings-save">保存设置</button>
+          </div>
+        </footer>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="command-modal" hidden>
+      <section class="command-palette" role="dialog" aria-modal="true" aria-label="搜索对话">
+        <div class="command-input-wrap"><svg><use href="#i-search"/></svg><input id="command-search" placeholder="搜索对话和消息…" /></div>
+        <div class="command-results" id="command-results"></div>
+        <div class="command-footer"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+      </section>
+    </div>
+
+    <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
